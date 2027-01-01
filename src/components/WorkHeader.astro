@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { workLabels } from "../labels/works";
 import WorkPeriod from "./WorkPeriod.astro";
@@ -8,28 +7,34 @@ interface Props {
   work: CollectionEntry<"works">["data"];
 }
 
-const { cover, endDate, excerpt, keywords, startDate, title } =
-  Astro.props.work;
+const { endDate, excerpt, keywords, startDate, title } = Astro.props.work;
 ---
 
-<header>
-  <h1>{title}</h1>
-  <p>{excerpt}</p>
-  <dl>
+<header
+  class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis sm:grid-rows-[auto_1fr]"
+>
+  <h1
+    class="cell text-3xl leading-tight tracking-tight sm:text-4xl sm:leading-tight sm:col-start-2"
+  >
+    {title}
+  </h1>
+  <p class="cell leading-8 text-foreground-muted sm:col-start-2">{excerpt}</p>
+  <dl
+    class="cell grid content-start gap-4 text-sm leading-6 sm:col-start-1 sm:row-span-2 sm:row-start-1"
+  >
     <div>
-      <dt>{workLabels.period}</dt>
+      <dt class="text-foreground-muted">{workLabels.period}</dt>
       <dd>
         <WorkPeriod endDate={endDate} startDate={startDate} />
       </dd>
     </div>
     {keywords.length > 0 && (
       <div>
-        <dt>{workLabels.keywords}</dt>
+        <dt class="text-foreground-muted">{workLabels.keywords}</dt>
         {keywords.map((keyword) => (
           <dd>{keyword}</dd>
         ))}
       </div>
     )}
   </dl>
-  {cover && <Image alt="" loading="eager" src={cover} />}
 </header>

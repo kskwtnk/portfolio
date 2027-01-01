@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Band from "../../components/Band.astro";
 import MarkdownBody from "../../components/MarkdownBody.astro";
 import WorkHeader from "../../components/WorkHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -23,9 +24,13 @@ const { Content } = await render(work);
 
 <BaseLayout description={excerpt} title={title}>
   <article>
-    <WorkHeader work={work.data} />
-    <MarkdownBody>
-      <Content />
-    </MarkdownBody>
+    <Band class="py-12 sm:py-20">
+      <WorkHeader work={work.data} />
+    </Band>
+    <Band class="py-12 sm:py-20">
+      <MarkdownBody class="cell sm:col-start-2">
+        <Content />
+      </MarkdownBody>
+    </Band>
   </article>
 </BaseLayout>
