@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { workLabels } from "../labels/works";
+import WorkPeriod from "./WorkPeriod.astro";
+
+interface Props {
+  work: CollectionEntry<"works">["data"];
+}
+
+const { cover, endDate, excerpt, keywords, startDate, title } =
+  Astro.props.work;
+---
+
+<header>
+  <h1>{title}</h1>
+  <p>{excerpt}</p>
+  <dl>
+    <div>
+      <dt>{workLabels.period}</dt>
+      <dd>
+        <WorkPeriod endDate={endDate} startDate={startDate} />
+      </dd>
+    </div>
+    {keywords.length > 0 && (
+      <div>
+        <dt>{workLabels.keywords}</dt>
+        {keywords.map((keyword) => (
+          <dd>{keyword}</dd>
+        ))}
+      </div>
+    )}
+  </dl>
+  {cover && <Image alt="" loading="eager" src={cover} />}
+</header>
