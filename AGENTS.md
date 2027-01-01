@@ -87,6 +87,7 @@ Link and image URLs are rewritten on output, and the source text stays as it is.
 
 - Internal links must end with `/`. Without it, `pnpm dev` returns 404 and the built site redirects.
 - The Astro Cloudflare adapter drops the Worker from fully static builds. `astro.config.mjs` therefore uses `output: "server"` and prerenders every route under `src/pages`. The Worker does not render Astro pages on demand.
+- In `pnpm dev`, images are transformed on request at `/_image/`, a route of Astro itself. `src/worker.ts` passes that path to Astro's handler in dev only. The build writes images to `/_astro/`.
 - Biome skips Markdown files, because its formatter would change article text.
 - pnpm blocks dependency build scripts. When a new dependency needs one, add it to `allowBuilds` in `pnpm-workspace.yaml` with an explicit `true` or `false`, otherwise `pnpm install` fails.
 - Pull requests for the renewal go to the `renewal` branch, not `main`.

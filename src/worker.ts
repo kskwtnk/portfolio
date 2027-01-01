@@ -31,8 +31,15 @@ function withVaryAccept(response: Response): Response {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, context) {
     const url = new URL(request.url);
+
+    // `pnpm dev` transforms images on request, in a route of Astro itself.
+    // The build writes them to /_astro/ instead and drops this branch.
+    if (import.meta.env.DEV && url.pathname === "/_image/") {
+      const { handle } = await import("@astrojs/cloudflare/handler");
+      return handle(request, env, context);
+    }
 
     // Page URLs end with a slash. Everything else is a file or a redirect.
     if (!url.pathname.endsWith("/")) {
