@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Personal site of Keisuke Watanuki, built with Astro and served from Cloudflare Workers. All website content is in Japanese. Every page is meant to be readable by both people (HTML) and AI (Markdown) from the same source.
 
