@@ -5,6 +5,7 @@ import ArticleHeader from "../../components/ArticleHeader.astro";
 import ArticleNavigation from "../../components/ArticleNavigation.astro";
 import Band from "../../components/Band.astro";
 import MarkdownBody from "../../components/MarkdownBody.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getThoughts } from "../../lib/thoughts";
 
@@ -25,7 +26,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { next, previous, thought } = Astro.props;
 const { date, excerpt, title, updatedDate } = thought.data;
-const { Content } = await render(thought);
+const { Content, headings } = await render(thought);
 ---
 
 <BaseLayout
@@ -44,6 +45,7 @@ const { Content } = await render(thought);
       />
     </Band>
     <Band class="py-12 sm:py-20">
+      <TableOfContents headings={headings} />
       <MarkdownBody class="cell sm:col-start-2">
         <Content />
       </MarkdownBody>

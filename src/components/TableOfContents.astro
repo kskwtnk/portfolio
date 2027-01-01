@@ -1,0 +1,78 @@
+---
+// Links to the h2 headings of a page. Sits in the left column of a band and
+// stays in view while the text beside it scrolls. Hidden on narrow screens,
+// which have no left column.
+import type { MarkdownHeading } from "astro";
+import { contentsLabels } from "../labels/contents";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const items = Astro.props.headings.filter(({ depth }) => depth === 2);
+---
+
+{items.length > 0 && (
+  <nav
+    aria-label={contentsLabels.navigation}
+    class="cell sticky top-8 hidden max-h-[calc(100dvh-4rem)] self-start overflow-y-auto text-sm leading-6 text-foreground-muted sm:block"
+    data-contents
+  >
+    <ul class="grid gap-3">
+      {items.map(({ slug, text }) => (
+        <li>
+          <a
+            class="hover:text-foreground aria-[current]:text-foreground"
+            href={`#${slug}`}
+          >
+            {text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<script>
+// Marks the link of the section being read with aria-current.
+const links = [
+  ...document.querySelectorAll<HTMLAnchorElement>("[data-contents] a"),
+];
+const sections = links.flatMap((link) => {
+  const heading = document.getElementById(
+    decodeURIComponent(link.hash.slice(1)),
+  );
+  return heading ? [{ heading, link }] : [];
+});
+
+/** How far below its resting place after a jump a heading already counts */
+const leeway = 32;
+
+const update = () => {
+  const { clientHeight, scrollHeight } = document.documentElement;
+  const atEnd =
+    window.scrollY > 0 && window.scrollY + clientHeight >= scrollHeight - 1;
+  const passed = sections.filter(({ heading }) => {
+    const restingTop = Number.parseFloat(
+      getComputedStyle(heading).scrollMarginTop,
+    );
+    return heading.getBoundingClientRect().top <= restingTop + leeway;
+  });
+  // A short last section never reaches the top, so the page end selects it
+  const current = (atEnd ? sections : passed).at(-1);
+
+  for (const { link } of sections) {
+    if (link === current?.link) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+};
+
+if (sections.length > 0) {
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+}
+</script>

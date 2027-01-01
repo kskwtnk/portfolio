@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Band from "../components/Band.astro";
 import MarkdownBody from "../components/MarkdownBody.astro";
+import TableOfContents from "../components/TableOfContents.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 // Renders every file in src/content/pages. A page that needs more than its
@@ -19,7 +20,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props;
 const { description, title } = page.data;
-const { Content } = await render(page);
+const { Content, headings } = await render(page);
 ---
 
 <BaseLayout
@@ -34,6 +35,7 @@ const { Content } = await render(page);
     </h1>
   </Band>
   <Band class="py-12 sm:py-20">
+    <TableOfContents headings={headings} />
     <MarkdownBody class="cell sm:col-start-2">
       <Content />
     </MarkdownBody>
