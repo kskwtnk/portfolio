@@ -9,11 +9,16 @@ interface Props {
 const { history } = Astro.props;
 ---
 
-<ol>
+<ol class="grid grid-cols-1 gap-y-4">
   {history.map(({ date, event }) => (
-    <li>
-      <time datetime={date}>{formatYearMonth(new Date(date))}</time>{" "}
-      <span>{event}</span>
+    <li class="grid grid-cols-1 sm:grid-cols-label-value">
+      <time
+        class="cell text-sm leading-6 text-foreground-muted"
+        datetime={date}
+      >
+        {formatYearMonth(new Date(date))}
+      </time>{" "}
+      <span class="cell">{event}</span>
     </li>
   ))}
 </ol>

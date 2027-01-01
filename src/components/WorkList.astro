@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import Entry from "./Entry.astro";
 import WorkPeriod from "./WorkPeriod.astro";
 
 interface Props {
@@ -10,19 +10,12 @@ interface Props {
 const { works } = Astro.props;
 ---
 
-<ul>
+<ul class="grid grid-cols-1 gap-y-12">
   {works.map(({ data, id }) => (
     <li>
-      <article>
-        {data.cover && <Image alt="" src={data.cover} />}
-        <h2>
-          <a href={`/works/${id}/`}>{data.title}</a>
-        </h2>
-        <p>
-          <WorkPeriod endDate={data.endDate} startDate={data.startDate} />
-        </p>
-        <p>{data.excerpt}</p>
-      </article>
+      <Entry excerpt={data.excerpt} href={`/works/${id}/`} title={data.title}>
+        <WorkPeriod endDate={data.endDate} startDate={data.startDate} />
+      </Entry>
     </li>
   ))}
 </ul>

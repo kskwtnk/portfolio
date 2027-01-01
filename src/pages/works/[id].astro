@@ -1,7 +1,8 @@
 ---
 import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import MarkdownBody from "../../components/MarkdownBody.astro";
+import Band from "../../components/Band.astro";
+import ContentsLayout from "../../components/ContentsLayout.astro";
 import WorkHeader from "../../components/WorkHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getWorks } from "../../lib/works";
@@ -18,14 +19,18 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { work } = Astro.props;
 const { excerpt, title } = work.data;
-const { Content } = await render(work);
+const { Content, headings } = await render(work);
 ---
 
 <BaseLayout description={excerpt} hasMarkdown title={title}>
   <article>
-    <WorkHeader work={work.data} />
-    <MarkdownBody>
-      <Content />
-    </MarkdownBody>
+    <Band class="py-12 sm:py-20">
+      <WorkHeader work={work.data} />
+    </Band>
+    <Band class="py-12 sm:py-20">
+      <ContentsLayout headings={headings}>
+        <Content />
+      </ContentsLayout>
+    </Band>
   </article>
 </BaseLayout>

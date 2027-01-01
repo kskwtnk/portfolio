@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { workLabels } from "../labels/works";
 import WorkPeriod from "./WorkPeriod.astro";
@@ -8,28 +7,68 @@ interface Props {
   work: CollectionEntry<"works">["data"];
 }
 
-const { cover, endDate, excerpt, keywords, startDate, title } =
-  Astro.props.work;
+const { endDate, excerpt, keywords, startDate, title } = Astro.props.work;
 ---
 
-<header>
-  <h1>{title}</h1>
-  <p>{excerpt}</p>
-  <dl>
+<header class="grid gap-y-6" data-layout>
+  <h1
+    class="cell text-3xl leading-tight tracking-tight sm:text-4xl sm:leading-tight"
+    data-area="title"
+  >
+    {title}
+  </h1>
+  <p class="cell leading-8 text-foreground-muted" data-area="excerpt">
+    {excerpt}
+  </p>
+  <dl
+    class="cell grid content-start gap-4 text-sm leading-6"
+    data-area="details"
+  >
     <div>
-      <dt>{workLabels.period}</dt>
+      <dt class="text-foreground-muted">{workLabels.period}</dt>
       <dd>
         <WorkPeriod endDate={endDate} startDate={startDate} />
       </dd>
     </div>
     {keywords.length > 0 && (
       <div>
-        <dt>{workLabels.keywords}</dt>
+        <dt class="text-foreground-muted">{workLabels.keywords}</dt>
         {keywords.map((keyword) => (
           <dd>{keyword}</dd>
         ))}
       </div>
     )}
   </dl>
-  {cover && <Image alt="" loading="eager" src={cover} />}
 </header>
+
+<style>
+@reference "../styles/global.css";
+
+[data-layout] {
+  grid-template-areas:
+    "title"
+    "excerpt"
+    "details";
+  grid-template-columns: minmax(0, 1fr);
+
+  @variant sm {
+    grid-template-areas:
+      "details title"
+      "details excerpt";
+    grid-template-rows: auto 1fr;
+    grid-template-columns: var(--grid-template-columns-aside-main);
+  }
+}
+
+[data-area="title"] {
+  grid-area: title;
+}
+
+[data-area="excerpt"] {
+  grid-area: excerpt;
+}
+
+[data-area="details"] {
+  grid-area: details;
+}
+</style>

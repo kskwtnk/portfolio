@@ -1,9 +1,40 @@
 ---
 import { site } from "../site";
+import Band from "./Band.astro";
 import SiteNavigation from "./SiteNavigation.astro";
 ---
 
 <header>
-  <p>{site.name}</p>
-  <SiteNavigation />
+  <Band class="py-6" divider={false}>
+    <div class="grid gap-y-3" data-layout>
+      <p class="cell" data-area="name">{site.name}</p>
+      <div data-area="navigation">
+        <SiteNavigation />
+      </div>
+    </div>
+  </Band>
 </header>
+
+<style>
+@reference "../styles/global.css";
+
+[data-layout] {
+  grid-template-areas:
+    "name"
+    "navigation";
+  grid-template-columns: minmax(0, 1fr);
+
+  @variant sm {
+    grid-template-areas: "name navigation";
+    grid-template-columns: var(--grid-template-columns-aside-main);
+  }
+}
+
+[data-area="name"] {
+  grid-area: name;
+}
+
+[data-area="navigation"] {
+  grid-area: navigation;
+}
+</style>

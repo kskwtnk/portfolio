@@ -1,0 +1,42 @@
+---
+// One section of the career page, with its heading beside the content.
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section aria-labelledby={id} class="grid gap-y-6" data-layout>
+  <h2 class="cell text-xl font-semibold" data-area="heading" id={id}>
+    {title}
+  </h2>
+  <div data-area="content">
+    <slot />
+  </div>
+</section>
+
+<style>
+@reference "../styles/global.css";
+
+[data-layout] {
+  grid-template-areas:
+    "heading"
+    "content";
+  grid-template-columns: minmax(0, 1fr);
+
+  @variant sm {
+    grid-template-areas: "heading content";
+    grid-template-columns: var(--grid-template-columns-aside-main);
+  }
+}
+
+[data-area="heading"] {
+  grid-area: heading;
+}
+
+[data-area="content"] {
+  grid-area: content;
+}
+</style>

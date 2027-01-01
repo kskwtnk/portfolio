@@ -13,10 +13,12 @@ const { next, previous } = Astro.props;
 ---
 
 <nav aria-label={thoughtLabels.articleNavigation}>
-  <dl>
+  <dl class="grid grid-cols-1 gap-y-6 sm:grid-cols-2">
     {previous && (
-      <div>
-        <dt>{thoughtLabels.previous}</dt>
+      <div class="cell">
+        <dt class="text-sm leading-6 text-foreground-muted">
+          {thoughtLabels.previous}
+        </dt>
         <dd>
           <a href={`/thoughts/${previous.id}/`} rel="prev">
             {previous.data.title}
@@ -25,8 +27,10 @@ const { next, previous } = Astro.props;
       </div>
     )}
     {next && (
-      <div>
-        <dt>{thoughtLabels.next}</dt>
+      <div class="cell">
+        <dt class="text-sm leading-6 text-foreground-muted">
+          {thoughtLabels.next}
+        </dt>
         <dd>
           <a href={`/thoughts/${next.id}/`} rel="next">
             {next.data.title}

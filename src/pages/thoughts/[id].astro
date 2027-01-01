@@ -3,7 +3,8 @@ import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
 import ArticleNavigation from "../../components/ArticleNavigation.astro";
-import MarkdownBody from "../../components/MarkdownBody.astro";
+import Band from "../../components/Band.astro";
+import ContentsLayout from "../../components/ContentsLayout.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getThoughts } from "../../lib/thoughts";
 
@@ -24,7 +25,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { next, previous, thought } = Astro.props;
 const { date, excerpt, title, updatedDate } = thought.data;
-const { Content } = await render(thought);
+const { Content, headings } = await render(thought);
 ---
 
 <BaseLayout
@@ -35,14 +36,20 @@ const { Content } = await render(thought);
   updatedDate={updatedDate}
 >
   <article>
-    <ArticleHeader
-      publishedDate={date}
-      title={title}
-      updatedDate={updatedDate}
-    />
-    <MarkdownBody>
-      <Content />
-    </MarkdownBody>
+    <Band class="py-12 sm:py-20">
+      <ArticleHeader
+        publishedDate={date}
+        title={title}
+        updatedDate={updatedDate}
+      />
+    </Band>
+    <Band class="py-12 sm:py-20">
+      <ContentsLayout headings={headings}>
+        <Content />
+      </ContentsLayout>
+    </Band>
   </article>
-  <ArticleNavigation next={next} previous={previous} />
+  <Band class="py-12">
+    <ArticleNavigation next={next} previous={previous} />
+  </Band>
 </BaseLayout>

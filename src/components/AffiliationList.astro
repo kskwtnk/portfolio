@@ -15,12 +15,14 @@ const groups = (["primary", "concurrent", "external"] as const)
   .filter(({ items }) => items.length > 0);
 ---
 
-<dl>
+<dl class="grid grid-cols-1 gap-y-6">
   {groups.map(({ items, label }) => (
-    <div>
-      <dt>{label}</dt>
+    <div class="grid grid-cols-1 gap-y-2 sm:grid-cols-label-value">
+      <dt class="cell sm:col-[label] text-sm leading-6 text-foreground-muted">
+        {label}
+      </dt>
       {items.map(({ company, role, url }) => (
-        <dd>
+        <dd class="cell sm:col-[value]">
           {url ? <a href={url}>{company}</a> : company}{" "}
           {role && <span>{role}</span>}
         </dd>

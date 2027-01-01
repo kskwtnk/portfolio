@@ -9,13 +9,24 @@ Personal site of Keisuke Watanuki, built with Astro and served from Cloudflare W
 
 ## Styling belongs to the site owner
 
-Visual styling belongs to the site owner. Do not add utility classes, colors, fonts, spacing, layout or dark mode rules unless the owner asks for them. Deliver semantic, unstyled HTML.
+Visual styling belongs to the site owner. Do not add utility classes, colors, fonts, spacing, layout or dark mode rules unless the owner asks for them. Build new pages from the components below as they are. Where none fits, deliver semantic, unstyled HTML.
 
 When asked to style:
 
 - Use Tailwind utilities by default (v4, `src/styles/global.css`)
-- Write complex grids with `data-*` attributes and Astro scoped styles
+- Use the color tokens named by role in `global.css`, such as `text-foreground-muted` or `border-line`, never palette colors. Dark mode follows the OS and only changes the values of these tokens
+- Write grids that change with the screen width as `grid-template-areas` in Astro scoped styles, with `data-layout` on the grid and `data-area` on its items. Use `@variant sm` for breakpoints, after `@reference "../styles/global.css"`. Keep simple grids in utilities
 - Write Markdown body typography as plain CSS in `src/styles/markdown.css`, scoped to `[data-markdown-body]`
+
+Shared pieces:
+
+- `Band.astro` - One section of a page. Draws the side lines, the full-width top line and the square handles. Draw no lines inside a section
+- `cell` - Utility for the side padding of everything in a band. Put it on the items, not on the grid
+- `--grid-template-columns-aside-main` - Widths of the two main columns. Shared, so the columns line up across components
+- `ContentsLayout.astro` - Markdown body with a sticky table of contents on the left
+- `Entry.astro` - One item of a list page
+
+The HTML pages do not show the `cover` of a work, by the owner's decision.
 
 ## Commands
 

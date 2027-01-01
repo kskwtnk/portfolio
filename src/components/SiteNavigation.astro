@@ -5,11 +5,19 @@ import { site } from "../site";
 const items = await getNavigation(Astro.url.pathname);
 ---
 
-<nav aria-label={site.navigationLabel}>
-  <ul>
+<nav aria-label={site.navigationLabel} class="cell">
+  <ul class="flex flex-wrap gap-x-6 gap-y-2">
     {items.map(({ current, href, label }) => (
       <li>
-        <a aria-current={current} href={href}>
+        <a
+          aria-current={current}
+          class:list={[
+            current && "text-foreground",
+            !current && href && "text-foreground-muted",
+            !href && "text-foreground-disabled",
+          ]}
+          href={href}
+        >
           {label}
         </a>
       </li>

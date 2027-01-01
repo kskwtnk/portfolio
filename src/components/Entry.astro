@@ -1,0 +1,54 @@
+---
+// One item of a list page: a linked title, its date and a short summary.
+// The date goes in the default slot.
+interface Props {
+  excerpt: string;
+  href: string;
+  title: string;
+}
+
+const { excerpt, href, title } = Astro.props;
+---
+
+<article class="grid gap-y-2" data-layout>
+  <h2 class="cell text-xl font-semibold" data-area="title">
+    <a href={href}>{title}</a>
+  </h2>
+  <p class="cell text-sm leading-7 text-foreground-muted" data-area="date">
+    <slot />
+  </p>
+  <p class="cell leading-7 text-foreground-body" data-area="excerpt">
+    {excerpt}
+  </p>
+</article>
+
+<style>
+@reference "../styles/global.css";
+
+[data-layout] {
+  grid-template-areas:
+    "title"
+    "date"
+    "excerpt";
+  grid-template-columns: minmax(0, 1fr);
+
+  @variant sm {
+    grid-template-areas:
+      "date title"
+      "date excerpt";
+    grid-template-columns: var(--grid-template-columns-aside-main);
+  }
+}
+
+[data-area="title"] {
+  grid-area: title;
+}
+
+[data-area="date"] {
+  grid-area: date;
+}
+
+[data-area="excerpt"] {
+  grid-area: excerpt;
+}
+</style>

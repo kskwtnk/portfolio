@@ -1,2 +1,93 @@
 @import "tailwindcss";
 @import "./markdown.css";
+
+@theme {
+  /*
+   * Alias tokens, named by role. Use these instead of palette colours, so dark
+   * mode only has to change the values below.
+   */
+  --color-background: var(--color-neutral-50);
+  --color-background-muted: var(--color-neutral-200);
+  --color-foreground: var(--color-neutral-900);
+  --color-foreground-body: var(--color-neutral-700);
+  --color-foreground-muted: var(--color-neutral-500);
+  --color-foreground-disabled: var(--color-neutral-400);
+  /* Every line on the page */
+  --color-line: var(--color-neutral-200);
+  /* Outline of the square handles, one step stronger than the lines */
+  --color-handle: var(--color-neutral-300);
+  /* Link underlines and list markers */
+  --color-line-strong: var(--color-neutral-400);
+}
+
+/*
+ * Column widths shared between components, so the columns line up.
+ * Static, because Tailwind does not see the ones used only in scoped styles.
+ */
+@theme static {
+  /* A narrow column for dates, headings or contents, beside the main text */
+  --grid-template-columns-aside-main: 14rem minmax(0, 1fr);
+  /* Label and value pairs, placed with col-[label] and col-[value] */
+  --grid-template-columns-label-value: [label] 9rem [value] minmax(0, 1fr);
+}
+
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    @media (prefers-color-scheme: dark) {
+      --color-background: var(--color-neutral-950);
+      --color-background-muted: var(--color-neutral-800);
+      --color-foreground: var(--color-neutral-100);
+      --color-foreground-body: var(--color-neutral-300);
+      --color-foreground-muted: var(--color-neutral-400);
+      --color-foreground-disabled: var(--color-neutral-500);
+      --color-line: var(--color-neutral-800);
+      --color-handle: var(--color-neutral-700);
+      --color-line-strong: var(--color-neutral-500);
+    }
+  }
+}
+
+/* The centred content column, with a line down each side. Used by Band.astro */
+@utility frame {
+  position: relative;
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+  border-color: var(--color-line);
+  border-inline-width: 1px;
+}
+
+/*
+ * Squares on the top corners of a frame, like the handles of a bounding box.
+ * 9px wide and offset by 5px, so their centre sits on the 1px lines.
+ */
+@utility handles {
+  &::before,
+  &::after {
+    position: absolute;
+    top: -5px;
+    width: 9px;
+    height: 9px;
+    content: "";
+    background-color: var(--color-background);
+    border: 1px solid var(--color-handle);
+  }
+
+  &::before {
+    left: -5px;
+  }
+
+  &::after {
+    right: -5px;
+  }
+}
+
+/* Side padding of every cell in a band */
+@utility cell {
+  padding-inline: 1rem;
+
+  @variant sm {
+    padding-inline: 1.5rem;
+  }
+}
