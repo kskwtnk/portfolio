@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { affiliations } = Astro.props;
-const groups = (["primary", "concurrent"] as const)
+const groups = (["primary", "concurrent", "external"] as const)
   .map((kind) => ({
     items: affiliations.filter((affiliation) => affiliation.kind === kind),
     label: careerLabels.affiliationKinds[kind],

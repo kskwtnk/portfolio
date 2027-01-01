@@ -2,6 +2,7 @@
 export const careerLabels = {
   affiliationKinds: {
     concurrent: "兼務",
+    external: "社外",
     primary: "主の所属",
   },
   affiliations: "所属",

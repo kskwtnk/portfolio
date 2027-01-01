@@ -19,7 +19,14 @@
     },
     {
       "company": "株式会社エイチームウェルネス",
-      "kind": "concurrent"
+      "kind": "concurrent",
+      "url": "https://wellness.a-tm.co.jp/"
+    },
+    {
+      "company": "名古屋学芸大学",
+      "kind": "external",
+      "role": "非常勤講師（UIデザインの授業を担当）",
+      "url": "https://www.nuas.ac.jp/"
     }
   ],
   "history": [
