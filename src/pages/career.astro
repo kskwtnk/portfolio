@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 import AffiliationList from "../components/AffiliationList.astro";
+import Band from "../components/Band.astro";
 import HistoryList from "../components/HistoryList.astro";
 import MarkdownBody from "../components/MarkdownBody.astro";
 import TalkList from "../components/TalkList.astro";
@@ -23,40 +24,76 @@ const talkYears = await getTalkYears();
 ---
 
 <BaseLayout description={description} title={title}>
-  <h1>{title}</h1>
-  {page.body?.trim() && (
-    <MarkdownBody>
-      <Content />
-    </MarkdownBody>
-  )}
-  <section aria-labelledby="affiliations">
-    <h2 id="affiliations">{careerLabels.affiliations}</h2>
-    <AffiliationList affiliations={affiliations} />
-  </section>
-  <section aria-labelledby="history">
-    <h2 id="history">{careerLabels.history}</h2>
-    <HistoryList history={history} />
-  </section>
-  <section aria-labelledby="skills">
-    <h2 id="skills">{careerLabels.skills}</h2>
-    {skills.map(({ category, items }) => (
-      <section>
-        <h3>{category}</h3>
-        <ul>
-          {items.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </section>
-  <section aria-labelledby="talks">
-    <h2 id="talks">{careerLabels.talks}</h2>
-    {talkYears.map(({ talks, year }) => (
-      <section>
-        <h3>{year}年</h3>
-        <TalkList talks={talks} />
-      </section>
-    ))}
-  </section>
+  <Band class="gap-y-6 py-12 sm:py-20">
+    <h1
+      class="cell col-span-full text-4xl leading-tight tracking-tight sm:text-5xl sm:leading-tight"
+    >
+      {title}
+    </h1>
+    {page.body?.trim() && (
+      <MarkdownBody class="cell col-span-full">
+        <Content />
+      </MarkdownBody>
+    )}
+  </Band>
+  <Band class="gap-y-20 py-12 sm:py-20">
+    <section
+      aria-labelledby="affiliations"
+      class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis"
+    >
+      <h2 class="cell text-xl font-semibold" id="affiliations">
+        {careerLabels.affiliations}
+      </h2>
+      <AffiliationList affiliations={affiliations} />
+    </section>
+    <section
+      aria-labelledby="history"
+      class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis"
+    >
+      <h2 class="cell text-xl font-semibold" id="history">
+        {careerLabels.history}
+      </h2>
+      <HistoryList history={history} />
+    </section>
+    <section
+      aria-labelledby="skills"
+      class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis"
+    >
+      <h2 class="cell text-xl font-semibold" id="skills">
+        {careerLabels.skills}
+      </h2>
+      <div class="grid grid-cols-1 gap-y-10">
+        {skills.map(({ category, items }) => (
+          <section class="grid grid-cols-1 gap-y-3 sm:grid-cols-subaxis">
+            <h3 class="cell text-sm leading-6 text-foreground-muted">
+              {category}
+            </h3>
+            <ul class="cell grid gap-3">
+              {items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+    <section
+      aria-labelledby="talks"
+      class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis"
+    >
+      <h2 class="cell text-xl font-semibold" id="talks">
+        {careerLabels.talks}
+      </h2>
+      <div class="grid grid-cols-1 gap-y-10">
+        {talkYears.map(({ talks, year }) => (
+          <section class="grid grid-cols-1 gap-y-3 sm:grid-cols-subaxis">
+            <h3 class="cell text-sm leading-6 text-foreground-muted">
+              {year}年
+            </h3>
+            <TalkList talks={talks} />
+          </section>
+        ))}
+      </div>
+    </section>
+  </Band>
 </BaseLayout>

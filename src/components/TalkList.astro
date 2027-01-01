@@ -9,10 +9,12 @@ interface Props {
 const { talks } = Astro.props;
 ---
 
-<ul>
+<ul class="cell grid gap-3">
   {talks.map(({ date, id, url }) => (
     <li>
-      <time datetime={toIsoDate(date)}>{formatDate(date)}</time>{" "}
+      <time class="text-sm text-foreground-muted" datetime={toIsoDate(date)}>
+        {formatDate(date)}
+      </time>{" "}
       {url ? <a href={url}>{id}</a> : <span>{id}</span>}
     </li>
   ))}
