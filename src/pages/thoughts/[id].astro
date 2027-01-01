@@ -2,21 +2,27 @@
 import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
+import ArticleNavigation from "../../components/ArticleNavigation.astro";
 import MarkdownBody from "../../components/MarkdownBody.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getThoughts } from "../../lib/thoughts";
 
 export const getStaticPaths = (async () => {
   const thoughts = await getThoughts();
-  return thoughts.map((thought) => ({
+  // Newest first, so the previous (older) article comes after this one
+  return thoughts.map((thought, index) => ({
     params: { id: thought.id },
-    props: { thought },
+    props: {
+      next: thoughts[index - 1],
+      previous: thoughts[index + 1],
+      thought,
+    },
   }));
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { thought } = Astro.props;
+const { next, previous, thought } = Astro.props;
 const { date, excerpt, title, updatedDate } = thought.data;
 const { Content } = await render(thought);
 ---
@@ -38,4 +44,5 @@ const { Content } = await render(thought);
       <Content />
     </MarkdownBody>
   </article>
+  <ArticleNavigation next={next} previous={previous} />
 </BaseLayout>

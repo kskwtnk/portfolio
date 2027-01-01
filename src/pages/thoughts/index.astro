@@ -1,0 +1,37 @@
+---
+import { getEntry, render } from "astro:content";
+import MarkdownBody from "../../components/MarkdownBody.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate, toIsoDate } from "../../lib/date";
+import { getThoughts } from "../../lib/thoughts";
+
+const page = await getEntry("pages", "thoughts");
+if (!page) {
+  throw new Error("src/content/pages/thoughts.md is missing");
+}
+const { description, title } = page.data;
+const { Content } = await render(page);
+const thoughts = await getThoughts();
+---
+
+<BaseLayout description={description} title={title}>
+  <h1>{title}</h1>
+  <MarkdownBody>
+    <Content />
+  </MarkdownBody>
+  <ul>
+    {thoughts.map(({ data, id }) => (
+      <li>
+        <article>
+          <h2>
+            <a href={`/thoughts/${id}/`}>{data.title}</a>
+          </h2>
+          <p>
+            <time datetime={toIsoDate(data.date)}>{formatDate(data.date)}</time>
+          </p>
+          <p>{data.excerpt}</p>
+        </article>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
