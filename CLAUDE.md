@@ -36,7 +36,7 @@ Do not run `cf deploy` or `cf auth login` unless the owner asks.
 
 ### Content
 
-Page text lives in `src/content` or `src/site.ts`, never in page components. Schemas are in `src/content.config.ts`.
+Page text lives in `src/content`, `src/labels` or `src/site.ts`, never in page components. Schemas are in `src/content.config.ts`.
 
 | Path | Contents |
 | --- | --- |
@@ -45,8 +45,9 @@ Page text lives in `src/content` or `src/site.ts`, never in page components. Sch
 | `src/content/works/` | Works |
 | `src/content/talks/*.json` | Talks, one file per year |
 | `src/content/career/career.json` | Affiliations, history and skills (not created yet) |
-| `src/content/about/` | Text of the old site, not loaded by any collection. Delete it once it has been moved to the new pages |
-| `src/site.ts` | Site name, external links, navigation and shared labels |
+| `src/content/about/` | Text of the old site, not loaded by any collection. Several pages draw on it, so leave it untouched until #360, which removes it last |
+| `src/labels/<section>.ts` | Labels for one section, such as 公開日. Shared by its HTML and Markdown |
+| `src/site.ts` | Site name, external links, navigation. Site-wide text only; labels for one section go in `src/labels` |
 
 Do not rewrite the text of existing articles.
 
@@ -66,6 +67,7 @@ The Markdown version of a page is its URL with the trailing slash replaced by `.
 
 ## Gotchas
 
+- Internal links must end with `/`. Without it, `pnpm dev` returns 404 and the built site redirects.
 - The Astro Cloudflare adapter drops the Worker from fully static builds. `astro.config.mjs` therefore uses `output: "server"` and prerenders every route under `src/pages`. The Worker does not render Astro pages on demand.
 - Biome skips Markdown files, because its formatter would change article text.
 - pnpm blocks dependency build scripts. When a new dependency needs one, add it to `allowBuilds` in `pnpm-workspace.yaml` with an explicit `true` or `false`, otherwise `pnpm install` fails.

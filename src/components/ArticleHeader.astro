@@ -1,6 +1,6 @@
 ---
+import { thoughtLabels } from "../labels/thoughts";
 import { formatDate, toIsoDate } from "../lib/date";
-import { labels } from "../site";
 
 interface Props {
   publishedDate: Date;
@@ -15,7 +15,7 @@ const { publishedDate, title, updatedDate } = Astro.props;
   <h1>{title}</h1>
   <dl>
     <div>
-      <dt>{labels.published}</dt>
+      <dt>{thoughtLabels.published}</dt>
       <dd>
         <time datetime={toIsoDate(publishedDate)}>
           {formatDate(publishedDate)}
@@ -24,7 +24,7 @@ const { publishedDate, title, updatedDate } = Astro.props;
     </div>
     {updatedDate && (
       <div>
-        <dt>{labels.updated}</dt>
+        <dt>{thoughtLabels.updated}</dt>
         <dd>
           <time datetime={toIsoDate(updatedDate)}>
             {formatDate(updatedDate)}

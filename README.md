@@ -26,4 +26,4 @@ Personal site of Keisuke Watanuki, built with Astro 7 and Tailwind CSS v4 for Cl
 
 ## Content
 
-Page text lives in `src/content` and `src/site.ts`. Each page is served as HTML, or as Markdown when the request has `Accept: text/markdown`. See `CLAUDE.md` for the structure.
+Page text lives in `src/content`, `src/labels` and `src/site.ts`. Each page is served as HTML, or as Markdown when the request has `Accept: text/markdown`. See `CLAUDE.md` for the structure.

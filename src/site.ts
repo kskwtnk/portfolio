@@ -9,6 +9,7 @@ export const site = {
     { label: "Qiita", url: "https://qiita.com/kskwtnk" },
   ],
   name: "綿貫佳祐",
+  navigationLabel: "サイト内のページ",
 };
 
 /**
@@ -24,10 +25,3 @@ export const navigation = [
   { id: "about", label: "私について", path: "/about/" },
   { id: "colophon", label: "このサイトについて", path: "/colophon/" },
 ];
-
-/** Labels used around the content. */
-export const labels = {
-  navigation: "サイト内のページ",
-  published: "公開日",
-  updated: "更新日",
-};
