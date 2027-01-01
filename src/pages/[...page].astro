@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Band from "../components/Band.astro";
 import MarkdownBody from "../components/MarkdownBody.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -25,8 +26,16 @@ const { Content } = await render(page);
   description={description}
   title={page.id === "index" ? undefined : title}
 >
-  <h1>{title}</h1>
-  <MarkdownBody>
-    <Content />
-  </MarkdownBody>
+  <Band class="py-12 sm:py-20">
+    <h1
+      class="cell col-span-full text-4xl leading-tight tracking-tight sm:text-5xl sm:leading-tight"
+    >
+      {title}
+    </h1>
+  </Band>
+  <Band class="py-12 sm:py-20">
+    <MarkdownBody class="cell sm:col-start-2">
+      <Content />
+    </MarkdownBody>
+  </Band>
 </BaseLayout>
