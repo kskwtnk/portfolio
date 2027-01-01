@@ -2,30 +2,26 @@
   "name": "keisuke-watanuki-portfolio",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
   "scripts": {
-    "build": "astro build",
+    "build": "cf build",
     "check": "biome check",
     "check:fix": "biome check --write",
-    "dev": "astro dev",
-    "format": "biome format",
-    "format:fix": "biome format --write",
-    "lint": "biome lint",
-    "lint:fix": "biome lint --write",
-    "preview": "astro preview"
+    "dev": "cf dev",
+    "preview": "astro preview",
+    "typecheck": "cf workers types && astro check"
   },
   "dependencies": {
-    "@fontsource/shippori-mincho": "^5.2.5",
-    "@tailwindcss/vite": "^4.1.7",
-    "astro": "^5.16.6",
-    "sharp": "^0.34.1",
-    "tailwindcss": "^4.1.7",
-    "three": "^0.182.0"
+    "@astrojs/cloudflare": "^15.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.4",
-    "@types/three": "^0.176.0"
-  },
-  "trustedDependencies": [
-    "sharp"
-  ]
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "2.6.12",
+    "cf": "^1.4.0",
+    "typescript": "^6.0.3"
+  }
 }

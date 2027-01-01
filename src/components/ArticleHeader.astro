@@ -1,0 +1,36 @@
+---
+import { formatDate, toIsoDate } from "../lib/date";
+import { labels } from "../site";
+
+interface Props {
+  publishedDate: Date;
+  title: string;
+  updatedDate?: Date;
+}
+
+const { publishedDate, title, updatedDate } = Astro.props;
+---
+
+<header>
+  <h1>{title}</h1>
+  <dl>
+    <div>
+      <dt>{labels.published}</dt>
+      <dd>
+        <time datetime={toIsoDate(publishedDate)}>
+          {formatDate(publishedDate)}
+        </time>
+      </dd>
+    </div>
+    {updatedDate && (
+      <div>
+        <dt>{labels.updated}</dt>
+        <dd>
+          <time datetime={toIsoDate(updatedDate)}>
+            {formatDate(updatedDate)}
+          </time>
+        </dd>
+      </div>
+    )}
+  </dl>
+</header>

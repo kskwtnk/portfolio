@@ -1,0 +1,18 @@
+---
+import { getNavigation } from "../lib/navigation";
+import { labels } from "../site";
+
+const items = await getNavigation(Astro.url.pathname);
+---
+
+<nav aria-label={labels.navigation}>
+  <ul>
+    {items.map(({ current, href, label }) => (
+      <li>
+        <a aria-current={current} href={href}>
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
