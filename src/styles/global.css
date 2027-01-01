@@ -18,6 +18,10 @@
   --color-handle: var(--color-neutral-300);
   /* Link underlines and list markers */
   --color-line-strong: var(--color-neutral-400);
+
+  /* Label on the left, content on the right. Shared, so the columns line up */
+  --grid-template-columns-axis: 14rem minmax(0, 1fr);
+  --grid-template-columns-subaxis: 9rem minmax(0, 1fr);
 }
 
 @layer theme {
@@ -35,5 +39,48 @@
       --color-handle: var(--color-neutral-700);
       --color-line-strong: var(--color-neutral-500);
     }
+  }
+}
+
+/* The centred content column, with a line down each side. Used by Band.astro */
+@utility frame {
+  position: relative;
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+  border-color: var(--color-line);
+  border-inline-width: 1px;
+}
+
+/*
+ * Squares on the top corners of a frame, like the handles of a bounding box.
+ * 9px wide and offset by 5px, so their centre sits on the 1px lines.
+ */
+@utility handles {
+  &::before,
+  &::after {
+    position: absolute;
+    top: -5px;
+    width: 9px;
+    height: 9px;
+    content: "";
+    background-color: var(--color-background);
+    border: 1px solid var(--color-handle);
+  }
+
+  &::before {
+    left: -5px;
+  }
+
+  &::after {
+    right: -5px;
+  }
+}
+
+/* Side padding of every cell in a band */
+@utility cell {
+  padding-inline: 1rem;
+
+  @variant sm {
+    padding-inline: 1.5rem;
   }
 }

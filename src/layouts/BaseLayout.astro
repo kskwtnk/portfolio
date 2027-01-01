@@ -1,4 +1,5 @@
 ---
+import Band from "../components/Band.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { toMarkdownPath } from "../lib/paths";
@@ -63,11 +64,16 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     )}
     <meta content="summary" name="twitter:card">
   </head>
-  <body>
+  <body
+    class="grid min-h-dvh grid-cols-1 grid-rows-[auto_auto_1fr_auto_auto] bg-background text-foreground"
+  >
     <SiteHeader />
-    <main>
+    {/* Empty strips, so the major sections are divided by a double line */}
+    <Band class="h-5" />
+    <main class="flex flex-col *:last:grow">
       <slot />
     </main>
+    <Band class="h-5" />
     <SiteFooter />
   </body>
 </html>

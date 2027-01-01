@@ -1,9 +1,12 @@
 ---
 import { site } from "../site";
+import Band from "./Band.astro";
 import SiteNavigation from "./SiteNavigation.astro";
 ---
 
 <header>
-  <p>{site.name}</p>
-  <SiteNavigation />
+  <Band class="gap-y-3 py-6" divider={false}>
+    <p class="cell">{site.name}</p>
+    <SiteNavigation />
+  </Band>
 </header>

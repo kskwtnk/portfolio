@@ -1,0 +1,23 @@
+---
+// One horizontal section of the page. Its top line runs the full page width and
+// meets the side lines of the frame in a small square handle.
+interface Props {
+  class?: string;
+  /** Leave out the top line, for the first band of the page */
+  divider?: boolean;
+}
+
+const { class: className, divider = true } = Astro.props;
+---
+
+<div class:list={["grid", divider && "border-t border-line"]}>
+  <div
+    class:list={[
+      "frame grid grid-cols-1 content-start sm:grid-cols-axis",
+      divider && "handles",
+      className,
+    ]}
+  >
+    <slot />
+  </div>
+</div>
