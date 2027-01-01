@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatYearMonth } from "../lib/date";
+
+interface Props {
+  history: CollectionEntry<"career">["data"]["history"];
+}
+
+const { history } = Astro.props;
+---
+
+<ol>
+  {history.map(({ date, event }) => (
+    <li>
+      <time datetime={date}>{formatYearMonth(new Date(date))}</time>{" "}
+      <span>{event}</span>
+    </li>
+  ))}
+</ol>
