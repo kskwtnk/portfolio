@@ -1,2 +1,39 @@
 @import "tailwindcss";
 @import "./markdown.css";
+
+@theme {
+  /*
+   * Alias tokens, named by role. Use these instead of palette colours, so dark
+   * mode only has to change the values below.
+   */
+  --color-background: var(--color-neutral-50);
+  --color-background-muted: var(--color-neutral-200);
+  --color-foreground: var(--color-neutral-900);
+  --color-foreground-body: var(--color-neutral-700);
+  --color-foreground-muted: var(--color-neutral-500);
+  --color-foreground-disabled: var(--color-neutral-400);
+  /* Every line on the page */
+  --color-line: var(--color-neutral-200);
+  /* Outline of the square handles, one step stronger than the lines */
+  --color-handle: var(--color-neutral-300);
+  /* Link underlines and list markers */
+  --color-line-strong: var(--color-neutral-400);
+}
+
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    @media (prefers-color-scheme: dark) {
+      --color-background: var(--color-neutral-950);
+      --color-background-muted: var(--color-neutral-800);
+      --color-foreground: var(--color-neutral-100);
+      --color-foreground-body: var(--color-neutral-300);
+      --color-foreground-muted: var(--color-neutral-400);
+      --color-foreground-disabled: var(--color-neutral-500);
+      --color-line: var(--color-neutral-800);
+      --color-handle: var(--color-neutral-700);
+      --color-line-strong: var(--color-neutral-500);
+    }
+  }
+}
