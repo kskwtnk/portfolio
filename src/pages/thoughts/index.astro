@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
+import Band from "../../components/Band.astro";
 import MarkdownBody from "../../components/MarkdownBody.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatDate, toIsoDate } from "../../lib/date";
@@ -15,23 +16,35 @@ const thoughts = await getThoughts();
 ---
 
 <BaseLayout description={description} title={title}>
-  <h1>{title}</h1>
-  <MarkdownBody>
-    <Content />
-  </MarkdownBody>
-  <ul>
-    {thoughts.map(({ data, id }) => (
-      <li>
-        <article>
-          <h2>
-            <a href={`/thoughts/${id}/`}>{data.title}</a>
-          </h2>
-          <p>
-            <time datetime={toIsoDate(data.date)}>{formatDate(data.date)}</time>
-          </p>
-          <p>{data.excerpt}</p>
-        </article>
-      </li>
-    ))}
-  </ul>
+  <Band class="gap-y-6 py-12 sm:py-20">
+    <h1
+      class="cell col-span-full text-4xl leading-tight tracking-tight sm:text-5xl sm:leading-tight"
+    >
+      {title}
+    </h1>
+    <MarkdownBody class="cell col-span-full">
+      <Content />
+    </MarkdownBody>
+  </Band>
+  <Band class="gap-y-20 py-12 sm:py-20">
+    <ul class="col-span-full grid grid-cols-1 gap-y-12">
+      {thoughts.map(({ data, id }) => (
+        <li>
+          <article class="grid grid-cols-1 gap-y-2 sm:grid-cols-axis">
+            <h2 class="cell text-xl font-semibold sm:col-start-2">
+              <a href={`/thoughts/${id}/`}>{data.title}</a>
+            </h2>
+            <p class="cell text-sm leading-7 text-foreground-muted sm:col-start-1 sm:row-span-2 sm:row-start-1">
+              <time datetime={toIsoDate(data.date)}>
+                {formatDate(data.date)}
+              </time>
+            </p>
+            <p class="cell leading-7 text-foreground-body sm:col-start-2">
+              {data.excerpt}
+            </p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </Band>
 </BaseLayout>

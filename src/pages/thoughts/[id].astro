@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
 import ArticleNavigation from "../../components/ArticleNavigation.astro";
+import Band from "../../components/Band.astro";
 import MarkdownBody from "../../components/MarkdownBody.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getThoughts } from "../../lib/thoughts";
@@ -35,14 +36,20 @@ const { Content } = await render(thought);
   updatedDate={updatedDate}
 >
   <article>
-    <ArticleHeader
-      publishedDate={date}
-      title={title}
-      updatedDate={updatedDate}
-    />
-    <MarkdownBody>
-      <Content />
-    </MarkdownBody>
+    <Band class="py-12 sm:py-20">
+      <ArticleHeader
+        publishedDate={date}
+        title={title}
+        updatedDate={updatedDate}
+      />
+    </Band>
+    <Band class="py-12 sm:py-20">
+      <MarkdownBody class="cell sm:col-start-2">
+        <Content />
+      </MarkdownBody>
+    </Band>
   </article>
-  <ArticleNavigation next={next} previous={previous} />
+  <Band class="py-12">
+    <ArticleNavigation next={next} previous={previous} />
+  </Band>
 </BaseLayout>

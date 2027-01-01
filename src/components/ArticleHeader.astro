@@ -11,11 +11,17 @@ interface Props {
 const { publishedDate, title, updatedDate } = Astro.props;
 ---
 
-<header>
-  <h1>{title}</h1>
-  <dl>
+<header class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis">
+  <h1
+    class="cell text-3xl leading-tight tracking-tight sm:text-4xl sm:leading-tight sm:col-start-2"
+  >
+    {title}
+  </h1>
+  <dl
+    class="grid content-start gap-4 cell text-sm leading-6 sm:col-start-1 sm:row-start-1"
+  >
     <div>
-      <dt>{thoughtLabels.published}</dt>
+      <dt class="text-foreground-muted">{thoughtLabels.published}</dt>
       <dd>
         <time datetime={toIsoDate(publishedDate)}>
           {formatDate(publishedDate)}
@@ -24,7 +30,7 @@ const { publishedDate, title, updatedDate } = Astro.props;
     </div>
     {updatedDate && (
       <div>
-        <dt>{thoughtLabels.updated}</dt>
+        <dt class="text-foreground-muted">{thoughtLabels.updated}</dt>
         <dd>
           <time datetime={toIsoDate(updatedDate)}>
             {formatDate(updatedDate)}
