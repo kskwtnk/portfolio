@@ -1,0 +1,73 @@
+---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { toMarkdownPath } from "../lib/paths";
+import { site } from "../site";
+import "../styles/global.css";
+
+interface Props {
+  description?: string;
+  /** Set when the page has a Markdown version at its .md URL */
+  hasMarkdown?: boolean;
+  /** Set for articles */
+  publishedDate?: Date;
+  title?: string;
+  updatedDate?: Date;
+}
+
+const {
+  description = site.description,
+  hasMarkdown = false,
+  publishedDate,
+  title,
+  updatedDate,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width" name="viewport">
+    <title>{pageTitle}</title>
+    <meta content={description} name="description">
+    <link href={canonicalUrl} rel="canonical">
+    {hasMarkdown && (
+      <link
+        href={toMarkdownPath(Astro.url.pathname)}
+        rel="alternate"
+        type="text/markdown"
+      >
+    )}
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml">
+    <meta content={publishedDate ? "article" : "website"} property="og:type">
+    <meta content={pageTitle} property="og:title">
+    <meta content={description} property="og:description">
+    <meta content={canonicalUrl} property="og:url">
+    <meta content={site.name} property="og:site_name">
+    <meta content="ja_JP" property="og:locale">
+    {publishedDate && (
+      <meta
+        content={publishedDate.toISOString()}
+        property="article:published_time"
+      >
+    )}
+    {updatedDate && (
+      <meta
+        content={updatedDate.toISOString()}
+        property="article:modified_time"
+      >
+    )}
+    <meta content="summary" name="twitter:card">
+  </head>
+  <body>
+    <SiteHeader />
+    <main>
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

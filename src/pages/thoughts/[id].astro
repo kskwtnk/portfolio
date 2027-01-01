@@ -1,0 +1,41 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ArticleHeader from "../../components/ArticleHeader.astro";
+import MarkdownBody from "../../components/MarkdownBody.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getThoughts } from "../../lib/thoughts";
+
+export const getStaticPaths = (async () => {
+  const thoughts = await getThoughts();
+  return thoughts.map((thought) => ({
+    params: { id: thought.id },
+    props: { thought },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { thought } = Astro.props;
+const { date, excerpt, title, updatedDate } = thought.data;
+const { Content } = await render(thought);
+---
+
+<BaseLayout
+  description={excerpt}
+  hasMarkdown
+  publishedDate={date}
+  title={title}
+  updatedDate={updatedDate}
+>
+  <article>
+    <ArticleHeader
+      publishedDate={date}
+      title={title}
+      updatedDate={updatedDate}
+    />
+    <MarkdownBody>
+      <Content />
+    </MarkdownBody>
+  </article>
+</BaseLayout>

@@ -1,14 +1,29 @@
-# Keisuke Watanuki's Portfolio
+# kskwtnk.com
+
+Personal site of Keisuke Watanuki, built with Astro 7 and Tailwind CSS v4 for Cloudflare Workers. All content is in Japanese.
 
 ## Commands
 
-| Command       | Action                                       |
-| ------------- | -------------------------------------------- |
-| `pnpm install` | Installs dependencies                        |
-| `pnpm dev`     | Starts local dev server at `localhost:4321`  |
-| `pnpm build`   | Build your production site to `./dist/`      |
-| `pnpm preview` | Preview your build locally, before deploying |
+| Command          | Action                                                       |
+| ---------------- | ------------------------------------------------------------ |
+| `pnpm install`   | Installs dependencies                                        |
+| `pnpm dev`       | Starts the dev server at `localhost:4321`                    |
+| `pnpm build`     | Builds for Workers into `.cloudflare/output/v1/`             |
+| `pnpm preview`   | Serves the built output locally in the Workers runtime       |
+| `pnpm typecheck` | Generates the Worker types and checks types                 |
+| `pnpm check`     | Runs Biome. `pnpm check:fix` applies the fixes               |
 
-## Content Languages
+## Where to put styles
 
-All content in the portfolio is in Japanese.
+| Target               | File                                                                     |
+| -------------------- | ------------------------------------------------------------------------ |
+| Global styles, theme | `src/styles/global.css`                                                  |
+| Shared layout        | `src/layouts/BaseLayout.astro`                                           |
+| Header, footer       | `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`     |
+| Navigation           | `src/components/SiteNavigation.astro`                                    |
+| Article header       | `src/components/ArticleHeader.astro`                                     |
+| Article body         | `src/styles/markdown.css`                                                |
+
+## Content
+
+Page text lives in `src/content`, `src/labels` and `src/site.ts`. Each page is served as HTML, or as Markdown when the request has `Accept: text/markdown`. See `AGENTS.md` for the structure.

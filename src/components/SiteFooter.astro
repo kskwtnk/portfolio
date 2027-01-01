@@ -1,0 +1,16 @@
+---
+import { site } from "../site";
+---
+
+<footer>
+  <ul>
+    {site.links.map(({ label, url }) => (
+      <li>
+        <a href={url}>{label}</a>
+      </li>
+    ))}
+  </ul>
+  <p>
+    <small>{site.copyright}</small>
+  </p>
+</footer>

@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from "astro:content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import MarkdownBody from "../components/MarkdownBody.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Renders every file in src/content/pages. A page that needs more than its
+// Markdown body, such as /thoughts/, gets its own route, which takes priority.
+export const getStaticPaths = (async () => {
+  const pages = await getCollection("pages", ({ id }) => id !== "404");
+  return pages.map((page) => ({
+    params: { page: page.id === "index" ? undefined : page.id },
+    props: { page },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+const { description, title } = page.data;
+const { Content } = await render(page);
+---
+
+<BaseLayout
+  description={description}
+  title={page.id === "index" ? undefined : title}
+>
+  <h1>{title}</h1>
+  <MarkdownBody>
+    <Content />
+  </MarkdownBody>
+</BaseLayout>
