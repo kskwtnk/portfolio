@@ -18,10 +18,17 @@
   --color-handle: var(--color-neutral-300);
   /* Link underlines and list markers */
   --color-line-strong: var(--color-neutral-400);
+}
 
-  /* Label on the left, content on the right. Shared, so the columns line up */
-  --grid-template-columns-axis: 14rem minmax(0, 1fr);
-  --grid-template-columns-subaxis: 9rem minmax(0, 1fr);
+/*
+ * Column widths shared between components, so the columns line up.
+ * Static, because Tailwind does not see the ones used only in scoped styles.
+ */
+@theme static {
+  /* A narrow column for dates, headings or contents, beside the main text */
+  --grid-template-columns-aside-main: 14rem minmax(0, 1fr);
+  /* Label and value pairs, placed with col-[label] and col-[value] */
+  --grid-template-columns-label-value: [label] 9rem [value] minmax(0, 1fr);
 }
 
 @layer theme {

@@ -11,15 +11,14 @@ interface Props {
 const { publishedDate, title, updatedDate } = Astro.props;
 ---
 
-<header class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis">
+<header class="grid gap-y-6" data-layout>
   <h1
-    class="cell text-3xl leading-tight tracking-tight sm:text-4xl sm:leading-tight sm:col-start-2"
+    class="cell text-3xl leading-tight tracking-tight sm:text-4xl sm:leading-tight"
+    data-area="title"
   >
     {title}
   </h1>
-  <dl
-    class="grid content-start gap-4 cell text-sm leading-6 sm:col-start-1 sm:row-start-1"
-  >
+  <dl class="cell grid content-start gap-4 text-sm leading-6" data-area="dates">
     <div>
       <dt class="text-foreground-muted">{thoughtLabels.published}</dt>
       <dd>
@@ -40,3 +39,27 @@ const { publishedDate, title, updatedDate } = Astro.props;
     )}
   </dl>
 </header>
+
+<style>
+@reference "../styles/global.css";
+
+[data-layout] {
+  grid-template-areas:
+    "title"
+    "dates";
+  grid-template-columns: minmax(0, 1fr);
+
+  @variant sm {
+    grid-template-areas: "dates title";
+    grid-template-columns: var(--grid-template-columns-aside-main);
+  }
+}
+
+[data-area="title"] {
+  grid-area: title;
+}
+
+[data-area="dates"] {
+  grid-area: dates;
+}
+</style>

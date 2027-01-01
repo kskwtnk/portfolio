@@ -1,0 +1,45 @@
+---
+// A Markdown body with its table of contents beside it.
+import type { MarkdownHeading } from "astro";
+import MarkdownBody from "./MarkdownBody.astro";
+import TableOfContents from "./TableOfContents.astro";
+
+interface Props {
+  headings?: MarkdownHeading[];
+}
+
+const { headings = [] } = Astro.props;
+---
+
+<div class="grid" data-layout>
+  <div class="hidden sm:block" data-area="contents">
+    <TableOfContents headings={headings} />
+  </div>
+  <div data-area="body">
+    <MarkdownBody class="cell">
+      <slot />
+    </MarkdownBody>
+  </div>
+</div>
+
+<style>
+@reference "../styles/global.css";
+
+[data-layout] {
+  grid-template-areas: "body";
+  grid-template-columns: minmax(0, 1fr);
+
+  @variant sm {
+    grid-template-areas: "contents body";
+    grid-template-columns: var(--grid-template-columns-aside-main);
+  }
+}
+
+[data-area="contents"] {
+  grid-area: contents;
+}
+
+[data-area="body"] {
+  grid-area: body;
+}
+</style>

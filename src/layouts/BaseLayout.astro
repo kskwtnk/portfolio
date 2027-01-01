@@ -65,7 +65,8 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta content="summary" name="twitter:card">
   </head>
   <body
-    class="grid min-h-dvh grid-cols-1 grid-rows-[auto_auto_1fr_auto_auto] bg-background text-foreground"
+    class="grid min-h-dvh grid-cols-1 bg-background text-foreground"
+    data-layout
   >
     <SiteHeader />
     {/* Empty strips, so the major sections are divided by a double line */}
@@ -77,3 +78,15 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <SiteFooter />
   </body>
 </html>
+
+<style>
+/* Keeps the footer at the bottom of the window on short pages */
+[data-layout] {
+  grid-template-rows:
+    [header] auto
+    [header-divider] auto
+    [main] 1fr
+    [footer-divider] auto
+    [footer] auto;
+}
+</style>

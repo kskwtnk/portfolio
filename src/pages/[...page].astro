@@ -2,8 +2,7 @@
 import { getCollection, render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Band from "../components/Band.astro";
-import MarkdownBody from "../components/MarkdownBody.astro";
-import TableOfContents from "../components/TableOfContents.astro";
+import ContentsLayout from "../components/ContentsLayout.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 // Renders every file in src/content/pages. A page that needs more than its
@@ -29,15 +28,14 @@ const { Content, headings } = await render(page);
 >
   <Band class="py-12 sm:py-20">
     <h1
-      class="cell col-span-full text-4xl leading-tight tracking-tight sm:text-5xl sm:leading-tight"
+      class="cell text-4xl leading-tight tracking-tight sm:text-5xl sm:leading-tight"
     >
       {title}
     </h1>
   </Band>
   <Band class="py-12 sm:py-20">
-    <TableOfContents headings={headings} />
-    <MarkdownBody class="cell sm:col-start-2">
+    <ContentsLayout headings={headings}>
       <Content />
-    </MarkdownBody>
+    </ContentsLayout>
   </Band>
 </BaseLayout>

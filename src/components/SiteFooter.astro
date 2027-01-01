@@ -4,16 +4,42 @@ import Band from "./Band.astro";
 ---
 
 <footer class="text-sm text-foreground-muted">
-  <Band class="gap-y-3 py-6">
-    <ul class="flex flex-wrap gap-x-6 gap-y-2 cell sm:col-start-2">
-      {site.links.map(({ label, url }) => (
-        <li>
-          <a href={url}>{label}</a>
-        </li>
-      ))}
-    </ul>
-    <p class="cell sm:col-start-1 sm:row-start-1">
-      <small>{site.copyright}</small>
-    </p>
+  <Band class="py-6">
+    <div class="grid gap-y-3" data-layout>
+      <ul class="cell flex flex-wrap gap-x-6 gap-y-2" data-area="links">
+        {site.links.map(({ label, url }) => (
+          <li>
+            <a href={url}>{label}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="cell" data-area="copyright">
+        <small>{site.copyright}</small>
+      </p>
+    </div>
   </Band>
 </footer>
+
+<style>
+@reference "../styles/global.css";
+
+[data-layout] {
+  grid-template-areas:
+    "links"
+    "copyright";
+  grid-template-columns: minmax(0, 1fr);
+
+  @variant sm {
+    grid-template-areas: "copyright links";
+    grid-template-columns: var(--grid-template-columns-aside-main);
+  }
+}
+
+[data-area="links"] {
+  grid-area: links;
+}
+
+[data-area="copyright"] {
+  grid-area: copyright;
+}
+</style>

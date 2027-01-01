@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Entry from "./Entry.astro";
 import WorkPeriod from "./WorkPeriod.astro";
 
 interface Props {
@@ -9,20 +10,12 @@ interface Props {
 const { works } = Astro.props;
 ---
 
-<ul class="col-span-full grid grid-cols-1 gap-y-12">
+<ul class="grid grid-cols-1 gap-y-12">
   {works.map(({ data, id }) => (
     <li>
-      <article class="grid grid-cols-1 gap-y-2 sm:grid-cols-axis">
-        <h2 class="cell text-xl font-semibold sm:col-start-2">
-          <a href={`/works/${id}/`}>{data.title}</a>
-        </h2>
-        <p class="cell text-sm leading-7 text-foreground-muted sm:col-start-1 sm:row-span-2 sm:row-start-1">
-          <WorkPeriod endDate={data.endDate} startDate={data.startDate} />
-        </p>
-        <p class="cell leading-7 text-foreground-body sm:col-start-2">
-          {data.excerpt}
-        </p>
-      </article>
+      <Entry excerpt={data.excerpt} href={`/works/${id}/`} title={data.title}>
+        <WorkPeriod endDate={data.endDate} startDate={data.startDate} />
+      </Entry>
     </li>
   ))}
 </ul>

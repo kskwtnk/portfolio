@@ -12,7 +12,7 @@ interface Props {
 const { next, previous } = Astro.props;
 ---
 
-<nav aria-label={thoughtLabels.articleNavigation} class="col-span-full">
+<nav aria-label={thoughtLabels.articleNavigation}>
   <dl class="grid grid-cols-1 gap-y-6 sm:grid-cols-2">
     {previous && (
       <div class="cell">

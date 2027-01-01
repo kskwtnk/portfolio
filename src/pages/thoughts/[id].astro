@@ -4,8 +4,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
 import ArticleNavigation from "../../components/ArticleNavigation.astro";
 import Band from "../../components/Band.astro";
-import MarkdownBody from "../../components/MarkdownBody.astro";
-import TableOfContents from "../../components/TableOfContents.astro";
+import ContentsLayout from "../../components/ContentsLayout.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getThoughts } from "../../lib/thoughts";
 
@@ -45,10 +44,9 @@ const { Content, headings } = await render(thought);
       />
     </Band>
     <Band class="py-12 sm:py-20">
-      <TableOfContents headings={headings} />
-      <MarkdownBody class="cell sm:col-start-2">
+      <ContentsLayout headings={headings}>
         <Content />
-      </MarkdownBody>
+      </ContentsLayout>
     </Band>
   </article>
   <Band class="py-12">

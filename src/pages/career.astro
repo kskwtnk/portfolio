@@ -2,6 +2,7 @@
 import { getEntry, render } from "astro:content";
 import AffiliationList from "../components/AffiliationList.astro";
 import Band from "../components/Band.astro";
+import CareerSection from "../components/CareerSection.astro";
 import HistoryList from "../components/HistoryList.astro";
 import MarkdownBody from "../components/MarkdownBody.astro";
 import TalkList from "../components/TalkList.astro";
@@ -26,45 +27,27 @@ const talkYears = await getTalkYears();
 <BaseLayout description={description} title={title}>
   <Band class="gap-y-6 py-12 sm:py-20">
     <h1
-      class="cell col-span-full text-4xl leading-tight tracking-tight sm:text-5xl sm:leading-tight"
+      class="cell text-4xl leading-tight tracking-tight sm:text-5xl sm:leading-tight"
     >
       {title}
     </h1>
     {page.body?.trim() && (
-      <MarkdownBody class="cell col-span-full">
+      <MarkdownBody class="cell">
         <Content />
       </MarkdownBody>
     )}
   </Band>
   <Band class="gap-y-20 py-12 sm:py-20">
-    <section
-      aria-labelledby="affiliations"
-      class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis"
-    >
-      <h2 class="cell text-xl font-semibold" id="affiliations">
-        {careerLabels.affiliations}
-      </h2>
+    <CareerSection id="affiliations" title={careerLabels.affiliations}>
       <AffiliationList affiliations={affiliations} />
-    </section>
-    <section
-      aria-labelledby="history"
-      class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis"
-    >
-      <h2 class="cell text-xl font-semibold" id="history">
-        {careerLabels.history}
-      </h2>
+    </CareerSection>
+    <CareerSection id="history" title={careerLabels.history}>
       <HistoryList history={history} />
-    </section>
-    <section
-      aria-labelledby="skills"
-      class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis"
-    >
-      <h2 class="cell text-xl font-semibold" id="skills">
-        {careerLabels.skills}
-      </h2>
+    </CareerSection>
+    <CareerSection id="skills" title={careerLabels.skills}>
       <div class="grid grid-cols-1 gap-y-10">
         {skills.map(({ category, items }) => (
-          <section class="grid grid-cols-1 gap-y-3 sm:grid-cols-subaxis">
+          <section class="grid grid-cols-1 gap-y-3 sm:grid-cols-label-value">
             <h3 class="cell text-sm leading-6 text-foreground-muted">
               {category}
             </h3>
@@ -76,17 +59,11 @@ const talkYears = await getTalkYears();
           </section>
         ))}
       </div>
-    </section>
-    <section
-      aria-labelledby="talks"
-      class="col-span-full grid grid-cols-1 gap-y-6 sm:grid-cols-axis"
-    >
-      <h2 class="cell text-xl font-semibold" id="talks">
-        {careerLabels.talks}
-      </h2>
+    </CareerSection>
+    <CareerSection id="talks" title={careerLabels.talks}>
       <div class="grid grid-cols-1 gap-y-10">
         {talkYears.map(({ talks, year }) => (
-          <section class="grid grid-cols-1 gap-y-3 sm:grid-cols-subaxis">
+          <section class="grid grid-cols-1 gap-y-3 sm:grid-cols-label-value">
             <h3 class="cell text-sm leading-6 text-foreground-muted">
               {year}年
             </h3>
@@ -94,6 +71,6 @@ const talkYears = await getTalkYears();
           </section>
         ))}
       </div>
-    </section>
+    </CareerSection>
   </Band>
 </BaseLayout>
