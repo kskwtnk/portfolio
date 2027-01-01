@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { careerLabels } from "../labels/career";
+
+interface Props {
+  affiliations: CollectionEntry<"career">["data"]["affiliations"];
+}
+
+const { affiliations } = Astro.props;
+const groups = (["primary", "concurrent", "external"] as const)
+  .map((kind) => ({
+    items: affiliations.filter((affiliation) => affiliation.kind === kind),
+    label: careerLabels.affiliationKinds[kind],
+  }))
+  .filter(({ items }) => items.length > 0);
+---
+
+<dl>
+  {groups.map(({ items, label }) => (
+    <div>
+      <dt>{label}</dt>
+      {items.map(({ company, role, url }) => (
+        <dd>
+          {url ? <a href={url}>{company}</a> : company}{" "}
+          {role && <span>{role}</span>}
+        </dd>
+      ))}
+    </div>
+  ))}
+</dl>

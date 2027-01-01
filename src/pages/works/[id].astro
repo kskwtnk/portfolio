@@ -1,0 +1,31 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import MarkdownBody from "../../components/MarkdownBody.astro";
+import WorkHeader from "../../components/WorkHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getWorks } from "../../lib/works";
+
+export const getStaticPaths = (async () => {
+  const works = await getWorks();
+  return works.map((work) => ({
+    params: { id: work.id },
+    props: { work },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { work } = Astro.props;
+const { excerpt, title } = work.data;
+const { Content } = await render(work);
+---
+
+<BaseLayout description={excerpt} title={title}>
+  <article>
+    <WorkHeader work={work.data} />
+    <MarkdownBody>
+      <Content />
+    </MarkdownBody>
+  </article>
+</BaseLayout>
