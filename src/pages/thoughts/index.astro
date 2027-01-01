@@ -14,7 +14,7 @@ const { Content } = await render(page);
 const thoughts = await getThoughts();
 ---
 
-<BaseLayout description={description} title={title}>
+<BaseLayout description={description} hasMarkdown title={title}>
   <h1>{title}</h1>
   <MarkdownBody>
     <Content />

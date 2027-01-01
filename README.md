@@ -12,6 +12,7 @@ Personal site of Keisuke Watanuki, built with Astro 7 and Tailwind CSS v4 for Cl
 | `pnpm preview`   | Serves the built output locally in the Workers runtime       |
 | `pnpm typecheck` | Generates the Worker types and checks types                 |
 | `pnpm check`     | Runs Biome. `pnpm check:fix` applies the fixes               |
+| `pnpm check:markdown` | Builds the site and checks the Markdown version of every page |
 
 ## Where to put styles
 
@@ -26,4 +27,4 @@ Personal site of Keisuke Watanuki, built with Astro 7 and Tailwind CSS v4 for Cl
 
 ## Content
 
-Page text lives in `src/content`, `src/labels` and `src/site.ts`. Each page is served as HTML, or as Markdown when the request has `Accept: text/markdown`. See `AGENTS.md` for the structure.
+Page text lives in `src/content`, `src/labels` and `src/site.ts`. Each page is served as HTML, or as Markdown when the request has `Accept: text/markdown`. Every page also has a `.md` URL, and `/llms.txt` and `/llms-full.txt` cover the whole site. See `AGENTS.md` for the structure.

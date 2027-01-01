@@ -27,8 +27,9 @@ Package manager: `pnpm`
 - `pnpm typecheck` - Generate the Worker types and type-check
 - `pnpm check` - Run all Biome checks (lint + format + assist)
 - `pnpm check:fix` - Auto-fix all Biome issues
+- `pnpm check:markdown` - Build, start `pnpm preview` on a free port, and check the Markdown version of every page
 
-Always run `pnpm check`, `pnpm typecheck` and `pnpm build` after making changes.
+Always run `pnpm check`, `pnpm typecheck` and `pnpm build` after making changes. Run `pnpm check:markdown` as well when pages, links or anything behind the Markdown versions changed.
 
 Do not run `cf deploy` or `cf auth login` unless the owner asks.
 
@@ -63,7 +64,24 @@ Navigation items without a file in `src/content/pages` render as `<a>` without `
 
 The Markdown version of a page is its URL with the trailing slash replaced by `.md`: `/thoughts/<id>/` is `/thoughts/<id>.md`, and `/` is `/index.md`. Use `toMarkdownPath()` in `src/lib/paths.ts`.
 
-`src/worker.ts` runs before static assets. For page URLs it returns the `.md` file when `Accept` names `text/markdown`, otherwise HTML, both with `Vary: Accept`. Pages without a `.md` file fall back to HTML. Pass `hasMarkdown` to `BaseLayout` once a page has one.
+`getDocuments()` in `src/lib/documents.ts` lists every page that has a Markdown version. These are all built from it:
+
+| URL | Route | Contents |
+| --- | --- | --- |
+| `*.md` | `src/pages/[...path].md.ts` | One page |
+| `/llms.txt` | `src/pages/llms.txt.ts` | Links to every `.md` file, in the [llms.txt](https://llmstxt.org/) format |
+| `/llms-full.txt` | `src/pages/llms-full.txt.ts` | The full text of every page |
+
+- A new file in `src/content/pages`, `thoughts` or `works` appears in all three without code changes.
+- When a page shows more than the text of its file in `src/content/pages`, such as a list, add that part to `additions` in `getDocuments()`. Keep its order and labels the same as in the HTML. `src/lib/markdown.ts` does the formatting.
+- A new collection with its own pages needs to be added to `getDocuments()`.
+- Every route that renders a page passes `hasMarkdown` to `BaseLayout`, which adds `<link rel="alternate" type="text/markdown">`.
+
+Link and image URLs are rewritten on output, and the source text stays as it is. Internal links become absolute, because a reader may have only the file and no URL to resolve against. They point to the `.md` version of the page. Relative images such as `./cover.png` become absolute URLs of the WebP files in `/_astro/`. An image that does not exist fails the build. Raw HTML in an article is not rewritten, so use Markdown syntax for links and images.
+
+`src/worker.ts` runs before static assets. For page URLs it returns the `.md` file when `Accept` names `text/markdown`, otherwise HTML, both with `Vary: Accept`. It never guesses from the user agent.
+
+`scripts/check-markdown.mjs` finds the pages by itself, from the build and from `src/content`. It fails on a wrong response, a dead internal link, or a page missing from `llms.txt` or `llms-full.txt`. A link to a page in `navigation` that is not built yet is only a warning.
 
 ## Gotchas
 
