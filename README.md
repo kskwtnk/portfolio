@@ -18,12 +18,15 @@ Personal site of Keisuke Watanuki, built with Astro 7 and Tailwind CSS v4 for Cl
 
 | Target               | File                                                                     |
 | -------------------- | ------------------------------------------------------------------------ |
-| Global styles, theme | `src/styles/global.css`                                                  |
+| Theme, color tokens  | `src/styles/global.css`                                                  |
 | Shared layout        | `src/layouts/BaseLayout.astro`                                           |
+| Section lines        | `src/components/Band.astro`                                              |
 | Header, footer       | `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`     |
 | Navigation           | `src/components/SiteNavigation.astro`                                    |
 | Article header       | `src/components/ArticleHeader.astro`                                     |
 | Article body         | `src/styles/markdown.css`                                                |
+| Table of contents    | `src/components/TableOfContents.astro`, `src/components/ContentsLayout.astro` |
+| List items           | `src/components/Entry.astro`                                             |
 
 ## Content
 
