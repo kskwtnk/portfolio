@@ -24,6 +24,7 @@ const { Content, headings } = await render(page);
 
 <BaseLayout
   description={description}
+  hasMarkdown
   title={page.id === "index" ? undefined : title}
 >
   <Band class="py-12 sm:py-20">

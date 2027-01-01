@@ -15,7 +15,7 @@ const { Content } = await render(page);
 const works = await getWorks();
 ---
 
-<BaseLayout description={description} title={title}>
+<BaseLayout description={description} hasMarkdown title={title}>
   <Band class="gap-y-6 py-12 sm:py-20">
     <h1
       class="cell text-4xl leading-tight tracking-tight sm:text-5xl sm:leading-tight"

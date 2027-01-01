@@ -22,7 +22,7 @@ const { excerpt, title } = work.data;
 const { Content, headings } = await render(work);
 ---
 
-<BaseLayout description={excerpt} title={title}>
+<BaseLayout description={excerpt} hasMarkdown title={title}>
   <article>
     <Band class="py-12 sm:py-20">
       <WorkHeader work={work.data} />
