@@ -44,7 +44,7 @@ Page text lives in `src/content`, `src/labels` or `src/site.ts`, never in page c
 | `src/content/thoughts/` | Articles |
 | `src/content/works/` | Works |
 | `src/content/talks/*.json` | Talks, one file per year |
-| `src/content/career/career.json` | Affiliations, history and skills (not created yet) |
+| `src/content/career/career.json` | Affiliations, history and skills |
 | `src/content/about/` | Text of the old site, not loaded by any collection. Several pages draw on it, so leave it untouched until #360, which removes it last |
 | `src/labels/<section>.ts` | Labels for one section, such as 公開日. Shared by its HTML and Markdown |
 | `src/site.ts` | Site name, external links, navigation. Site-wide text only; labels for one section go in `src/labels` |

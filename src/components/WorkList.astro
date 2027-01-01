@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import WorkPeriod from "./WorkPeriod.astro";
+
+interface Props {
+  works: CollectionEntry<"works">[];
+}
+
+const { works } = Astro.props;
+---
+
+<ul>
+  {works.map(({ data, id }) => (
+    <li>
+      <article>
+        {data.cover && <Image alt="" src={data.cover} />}
+        <h2>
+          <a href={`/works/${id}/`}>{data.title}</a>
+        </h2>
+        <p>
+          <WorkPeriod endDate={data.endDate} startDate={data.startDate} />
+        </p>
+        <p>{data.excerpt}</p>
+      </article>
+    </li>
+  ))}
+</ul>

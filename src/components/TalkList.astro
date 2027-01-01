@@ -1,0 +1,19 @@
+---
+import { formatDate, toIsoDate } from "../lib/date";
+import type { TalkYear } from "../lib/talks";
+
+interface Props {
+  talks: TalkYear["talks"];
+}
+
+const { talks } = Astro.props;
+---
+
+<ul>
+  {talks.map(({ date, id, url }) => (
+    <li>
+      <time datetime={toIsoDate(date)}>{formatDate(date)}</time>{" "}
+      {url ? <a href={url}>{id}</a> : <span>{id}</span>}
+    </li>
+  ))}
+</ul>

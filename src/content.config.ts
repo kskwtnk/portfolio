@@ -56,8 +56,9 @@ const career = defineCollection({
     affiliations: z.array(
       z.object({
         company: z.string(),
-        // "primary" is the main employer, "concurrent" is 兼務
-        kind: z.enum(["primary", "concurrent"]),
+        // "primary" is the main employer, "concurrent" is 兼務 within the
+        // group, "external" is a role outside it
+        kind: z.enum(["primary", "concurrent", "external"]),
         role: z.string().optional(),
         url: z.url().optional(),
       }),

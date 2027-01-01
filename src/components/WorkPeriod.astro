@@ -1,0 +1,17 @@
+---
+import { formatYearMonth, toIsoYearMonth } from "../lib/date";
+
+interface Props {
+  /** Leave out for a work that is still in progress */
+  endDate?: Date;
+  startDate: Date;
+}
+
+const { endDate, startDate } = Astro.props;
+---
+
+<time datetime={toIsoYearMonth(startDate)}>{formatYearMonth(startDate)}</time>
+–
+{endDate && (
+  <time datetime={toIsoYearMonth(endDate)}>{formatYearMonth(endDate)}</time>
+)}
