@@ -23,6 +23,7 @@ const { Content } = await render(page);
 
 <BaseLayout
   description={description}
+  hasMarkdown
   title={page.id === "index" ? undefined : title}
 >
   <h1>{title}</h1>

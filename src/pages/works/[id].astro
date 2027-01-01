@@ -21,7 +21,7 @@ const { excerpt, title } = work.data;
 const { Content } = await render(work);
 ---
 
-<BaseLayout description={excerpt} title={title}>
+<BaseLayout description={excerpt} hasMarkdown title={title}>
   <article>
     <WorkHeader work={work.data} />
     <MarkdownBody>

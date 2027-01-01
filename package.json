@@ -7,6 +7,7 @@
     "build": "cf build",
     "check": "biome check",
     "check:fix": "biome check --write",
+    "check:markdown": "pnpm build && node scripts/check-markdown.mjs",
     "dev": "cf dev",
     "preview": "astro preview",
     "typecheck": "cf workers types && astro check"
@@ -15,6 +16,7 @@
     "@astrojs/cloudflare": "^15.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.5",
+    "satteri": "^0.11.7",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
