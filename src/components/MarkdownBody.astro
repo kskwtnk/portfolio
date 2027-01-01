@@ -1,7 +1,12 @@
 ---
 // Wraps rendered Markdown. Its typography lives in src/styles/markdown.css.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
 ---
 
-<div data-markdown-body>
+<div data-markdown-body class:list={["min-w-0", className]}>
   <slot />
 </div>
