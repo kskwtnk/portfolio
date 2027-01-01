@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { thoughtLabels } from "../labels/thoughts";
+
+interface Props {
+  /** The article published right after this one */
+  next?: CollectionEntry<"thoughts">;
+  /** The article published right before this one */
+  previous?: CollectionEntry<"thoughts">;
+}
+
+const { next, previous } = Astro.props;
+---
+
+<nav aria-label={thoughtLabels.articleNavigation}>
+  <dl>
+    {previous && (
+      <div>
+        <dt>{thoughtLabels.previous}</dt>
+        <dd>
+          <a href={`/thoughts/${previous.id}/`} rel="prev">
+            {previous.data.title}
+          </a>
+        </dd>
+      </div>
+    )}
+    {next && (
+      <div>
+        <dt>{thoughtLabels.next}</dt>
+        <dd>
+          <a href={`/thoughts/${next.id}/`} rel="next">
+            {next.data.title}
+          </a>
+        </dd>
+      </div>
+    )}
+  </dl>
+</nav>
